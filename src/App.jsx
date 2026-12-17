@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import {PrivacyControls, LegalPage, openPrivacySettings} from "./Legal.jsx";
 import { WHATSAPP_PHONE, buildWhatsAppMessage, buildWhatsAppLink, resolveWhatsAppLanguage } from "./whatsapp.js";
+import { STUDIO_ADDRESS, MAPS_LINK, MAPS_PIN_LINK, MAPS_EMBED, MOBILE_MAP_EMBED } from "./location.js";
 import "./styles.css";
 
 const IG = "https://www.instagram.com/deluxe.browstudio/";
@@ -951,15 +952,7 @@ function Calendar({ date, setDate, month, setMonth }) {
   );
 }
 
-const STUDIO_ADDRESS = "Heinrichstraße 26, 31137 Hildesheim";
-const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(STUDIO_ADDRESS + ", Deutschland");
-const MAPS_EMBED = "https://www.google.com/maps?q=" + encodeURIComponent(STUDIO_ADDRESS + ", Deutschland") + "&z=16&output=embed";
-// The legacy Google iframe paints its tiles at half size in mobile Chrome.
-// Use OpenStreetMap's official responsive embed on narrow viewports instead.
-// Coordinates are from Google Maps for Heinrichstraße 26, Hildesheim.
-const MOBILE_MAP_EMBED = "https://www.openstreetmap.org/export/embed.html?" +
-  "bbox=9.953804%2C52.161000%2C9.960404%2C52.164200" +
-  "&layer=mapnik&marker=52.162600%2C9.957104";
+
 function LocationMap() {
   const [loaded, setLoaded] = useState(false);
   const [useMobileMap, setUseMobileMap] = useState(false);
@@ -968,9 +961,12 @@ function LocationMap() {
       <div className="location-head">
         <span className="location-kicker"><MapPin size={16}/> UNSER STUDIO</span>
         <h3>Hier findest du uns</h3>
-        <address>Heinrichstraße 26<br/>31137 Hildesheim</address>
+        <address>Heinrichstraße 26<br/>31137 Hildesheim<br/><small>Eingang direkt an der Heinrichstraße</small></address>
         <a className="location-directions" href={MAPS_LINK} target="_blank" rel="noopener noreferrer">
-          <MapPin size={17}/> Route in Google Maps <ArrowRight size={17}/>
+          <MapPin size={17}/> Route zum Eingang <ArrowRight size={17}/>
+        </a>
+        <a className="location-directions" href={MAPS_PIN_LINK} target="_blank" rel="noopener noreferrer">
+          <MapPin size={17}/> Genauen Eingang auf Google Maps ansehen <ArrowRight size={17}/>
         </a>
       </div>
       <div className="location-map" aria-label="Kartenbereich Deluxe Brow Studio">
@@ -986,7 +982,7 @@ function LocationMap() {
           <div className="location-map-placeholder">
             <span className="location-map-pin" aria-hidden="true"><MapPin size={34}/></span>
             <strong>Deluxe Brow Studio</strong>
-            <span>Heinrichstraße 26 · Hildesheim</span>
+            <span>Heinrichstraße 26 · Eingang an der Straße</span>
             <p>Die Karte wird erst nach deinem Klick geladen. Dabei wird eine Verbindung zu OpenStreetMap (mobil) oder Google Maps (Desktop) hergestellt.</p>
             <button
               type="button"
