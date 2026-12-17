@@ -591,3 +591,61 @@ main{background:radial-gradient(ellipse at 50% 10%,#35231a 0%,#21140f 32%,#110b0
 .booking-language small{color:#d6b995;line-height:1.55;font:12px/1.6 'Montserrat',sans-serif}
 .booking-language>span{display:block;color:#f5dcba}
 @media(min-width:1000px){.booking-form>.booking-language{grid-column:1/-1}}
+
+
+/* Compact split booking & location. Map iframe loads only after explicit click. */
+.booking-section{padding:clamp(58px,6vw,88px) clamp(14px,4vw,70px)}
+.booking-section>h2{font-size:clamp(44px,5.3vw,74px);line-height:1.07}
+.booking-layout{width:min(100%,1230px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.booking-layout>.booking-form,.booking-layout>.studio-location{min-width:0;width:100%;margin:0}
+.booking-layout>.booking-form{max-width:none;padding:clamp(16px,2vw,25px);gap:13px}
+.booking-layout .booking-form label{gap:7px;font-size:13px}
+.booking-layout .booking-form input,.booking-layout .booking-form select,.booking-layout .booking-form textarea{padding:11px 12px;font-size:13px;min-height:43px}
+.booking-layout .booking-form textarea{min-height:65px}
+.booking-layout .booking-chooser{gap:13px}
+.booking-layout .chooser-title{margin-bottom:8px;font-size:13px}
+.booking-layout .calendar{padding:8px}
+.booking-layout .month-heading{margin-bottom:1px}
+.booking-layout .calendar-grid b{padding:5px 0}
+.booking-layout .calendar-grid button{font-size:12px;padding:2px 0}
+.booking-layout .time-grid{gap:6px}
+.booking-layout .time-grid button{min-height:37px;font-size:12px;padding:7px 3px}
+.booking-layout .booking-form .submit-button{font-size:clamp(14px,1.35vw,17px);min-height:48px}
+.studio-location{display:flex;flex-direction:column;gap:15px;padding:clamp(16px,2.1vw,25px);border-radius:23px;border:1px solid #aa7b477d;background:linear-gradient(160deg,#332014,#160e0b 76%);overflow:hidden}
+.location-head{display:grid;gap:10px}
+.location-kicker{display:inline-flex;align-items:center;gap:9px;font:600 11px/1.5 'Montserrat',sans-serif;letter-spacing:.22em;color:#eac28c}
+.location-head h3{margin:0;color:#f6cb8c;font:italic 600 clamp(32px,3vw,44px)/1.08 'Cormorant Garamond',Georgia,serif}
+.location-head address{color:#f7e4c9;font:normal 500 15px/1.65 'Montserrat',sans-serif}
+.location-directions{display:inline-flex;align-items:center;gap:8px;width:fit-content;max-width:100%;color:#f5ca90;font:600 12px/1.5 'Montserrat',sans-serif;border-bottom:1px solid #c18d54a8;padding:5px 0;transition:color .6s,border-color .6s}
+.location-directions:hover,.location-directions:focus-visible{color:#fff0ce;border-color:#ffe2af}
+.location-map{position:relative;min-height:315px;width:100%;flex:1;overflow:hidden;border:1px solid #b98d58a8;border-radius:20px;background:#1c1a17}
+.location-map iframe{border:0;width:100%;height:100%;min-height:315px;display:block}
+.location-map-placeholder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px;min-height:315px;height:100%;overflow:hidden;isolation:isolate;background:linear-gradient(105deg,transparent 25%,#8d74452c 26%,#8d74452c 28%,transparent 29%,transparent 65%,#8d744529 66%,#8d744529 70%,transparent 71%),linear-gradient(-30deg,transparent 40%,#92764b33 41%,#92764b33 44%,transparent 45%),radial-gradient(ellipse at 50% 30%,#503523,#1a1410 79%)}
+.location-map-placeholder::before{content:"";position:absolute;inset:-25%;opacity:.14;z-index:-1;background-image:linear-gradient(90deg,#d6a86a 1px,transparent 1px),linear-gradient(#d6a86a 1px,transparent 1px);background-size:55px 55px;transform:rotate(-18deg)}
+.location-map-pin{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;color:#ffe0a2;background:#100b09de;border:1px solid #f6c879;box-shadow:0 0 0 10px #dca35f13,0 0 28px #e5a65f62}
+.location-map-placeholder strong{color:#ffdda6;font:italic 600 26px 'Cormorant Garamond',serif}
+.location-map-placeholder span:not(.location-map-pin){color:#edd3b2;font:12px/1.5 'Montserrat',sans-serif}
+.location-map-placeholder p{max-width:330px;color:#d3b99d;font:11px/1.6 'Montserrat',sans-serif}
+.location-load-button{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(100deg,#b77b35,#ffd99c,#bb803a);border:1px solid #ffd99c;border-radius:90px;padding:12px 25px;color:#170d07;font:600 13px 'Montserrat',sans-serif;cursor:pointer;transition:box-shadow .65s}
+.location-load-button:hover,.location-load-button:focus-visible{box-shadow:0 0 20px #ecb87577}
+.location-map-placeholder>a{color:#f4cd94;font:11px/1.4 'Montserrat',sans-serif;text-decoration:underline}
+.location-visit-note{color:#d8b792;font:11px/1.5 'Montserrat',sans-serif;text-align:center;margin:0}
+@media(min-width:1050px){
+  .booking-layout{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:stretch}
+  .booking-layout>.booking-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px 13px}
+  .booking-layout .booking-form>label:nth-of-type(3),
+  .booking-layout .booking-form>.booking-chooser,
+  .booking-layout .booking-form>.booking-language,
+  .booking-layout .booking-form>.submit-button,
+  .booking-layout .booking-form>.form-status,
+  .booking-layout .booking-form>.whatsapp-confirmation,
+  .booking-layout .booking-form>.form-datenschutz,
+  .booking-layout .booking-form>.form-footnote{grid-column:1/-1}
+  .booking-layout .booking-chooser{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .booking-layout .time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-location{height:100%}
+}
+@media(min-width:1300px){.booking-layout .time-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1049px){.booking-layout{max-width:740px}.booking-layout .booking-form{display:flex;flex-direction:column}.booking-layout .studio-location{min-height:470px}}
+@media(max-width:700px){.booking-section{padding:65px 14px}.booking-layout{gap:20px}.booking-layout .booking-form{padding:17px}.booking-layout .studio-location{min-height:0;padding:17px}.location-map,.location-map-placeholder,.location-map iframe{min-height:300px}.booking-layout .booking-chooser{grid-template-columns:minmax(0,1fr)}.booking-layout .time-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.location-directions,.location-load-button{transition:none}}

@@ -950,6 +950,47 @@ function Calendar({ date, setDate, month, setMonth }) {
     </div>
   );
 }
+
+const STUDIO_ADDRESS = "Heinrichstraße 26, 31137 Hildesheim";
+const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(STUDIO_ADDRESS + ", Deutschland");
+const MAPS_EMBED = "https://www.google.com/maps?q=" + encodeURIComponent(STUDIO_ADDRESS + ", Deutschland") + "&z=16&output=embed";
+function LocationMap() {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <aside className="studio-location glow-panel" aria-label="Standort und Anfahrt">
+      <div className="location-head">
+        <span className="location-kicker"><MapPin size={16}/> UNSER STUDIO</span>
+        <h3>Hier findest du uns</h3>
+        <address>Heinrichstraße 26<br/>31137 Hildesheim</address>
+        <a className="location-directions" href={MAPS_LINK} target="_blank" rel="noopener noreferrer">
+          <MapPin size={17}/> Route in Google Maps <ArrowRight size={17}/>
+        </a>
+      </div>
+      <div className="location-map" aria-label="Kartenbereich Deluxe Brow Studio">
+        {loaded ? (
+          <iframe
+            title="Google Maps – Deluxe Brow Studio, Heinrichstraße 26, Hildesheim"
+            src={MAPS_EMBED} loading="lazy" allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        ) : (
+          <div className="location-map-placeholder">
+            <span className="location-map-pin" aria-hidden="true"><MapPin size={34}/></span>
+            <strong>Deluxe Brow Studio</strong>
+            <span>Heinrichstraße 26 · Hildesheim</span>
+            <p>Die Karte von Google Maps wird erst nach deinem Klick geladen. Dabei wird eine Verbindung zu Google hergestellt.</p>
+            <button type="button" className="location-load-button" onClick={() => setLoaded(true)}>
+              <MapPin size={16}/> Karte laden
+            </button>
+            <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzhinweise</a>
+          </div>
+        )}
+      </div>
+      <p className="location-visit-note">Wir freuen uns auf deinen Besuch. Termine bitte vorab anfragen.</p>
+    </aside>
+  );
+}
+
 function Booking({ picked }) {
   const [name, setName] = useState(""),
     [contact, setContact] = useState(""),
@@ -1009,6 +1050,7 @@ function Booking({ picked }) {
     <section id="booking" className="booking-section">
       <h2>Termin buchen</h2>
       <Divider />
+      <div className="booking-layout">
       <form
         className="booking-form glow-panel"
         onSubmit={submit}
@@ -1158,6 +1200,8 @@ function Booking({ picked }) {
           Die gewählten Zeiten sind unverbindliche Wunschzeiten, keine Live-Verfügbarkeit. Ein Termin ist erst nach Bestätigung durch das Studio vereinbart.
         </p>
       </form>
+      <LocationMap />
+      </div>
     </section>
   );
 }
@@ -1193,7 +1237,7 @@ function Footer() {
             <Send size={19} /> WhatsApp: +49 170 5277935
           </a>
           <span>
-            <MapPin size={19} /> Hildesheim, Germany
+            <MapPin size={19} /> {STUDIO_ADDRESS}
           </span>
           <a className="footer-book" href="#booking">
             <CalendarDays size={19} /> Termin anfragen <ArrowRight size={16} />

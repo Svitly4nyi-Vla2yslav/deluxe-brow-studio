@@ -174,11 +174,15 @@ export function LegalPage({kind}){
      <p>Die Fotos, das Logo und die Videodateien werden vom eigenen Hosting ausgeliefert. Für die Darstellung verwenden wir lokal verfügbare Systemschriften, ohne Google Fonts beim Seitenaufruf zu kontaktieren.</p>
      <p>Der Instagram-Link führt erst durch aktives Anklicken zur externen Plattform Meta/Instagram. Auf dieser Website werden keine Instagram-Posts oder Tracking-Pixel eingebettet. Bei einem Besuch von Instagram gelten die Datenschutzhinweise des Anbieters.</p>
     </section>
-    <section><h2>7. Rechte betroffener Personen</h2>
+    <section><h2>7. Anfahrtskarte (Google Maps)</h2>
+     <p>Auf der Website wird zunächst nur ein lokal dargestellter Kartenplatzhalter angezeigt. Eine Verbindung zu Google Maps erfolgt erst, wenn du aktiv „Karte laden“ auswählst. Dabei können deine IP-Adresse und Browserdaten an Google übertragen werden; je nach Google-Konfiguration sind weitere Verarbeitungen einschließlich Übermittlungen in Drittländer möglich.</p>
+     <p>Die Karte wird auf Grundlage deiner freiwilligen Aktivierung geladen (Art. 6 Abs. 1 lit. a DSGVO, soweit einschlägig § 25 TDDDG). Ohne Aktivierung kannst du die Adresse Heinrichstraße 26, 31137 Hildesheim lesen und Google Maps separat öffnen. Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</p>
+    </section>
+    <section><h2>8. Rechte betroffener Personen</h2>
      <p>Im Rahmen der gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3).</p>
      <p>Es besteht das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren, z. B. beim <a href="https://www.lfd.niedersachsen.de/" target="_blank" rel="noopener noreferrer">Landesbeauftragten für den Datenschutz Niedersachsen</a>.</p>
     </section>
-    <section><h2>8. Aktualität</h2><p>Stand: Dezember 2026. Diese Information ist vor Freigabe um die tatsächlichen Kontaktdaten, technischen Integrationen und Aufbewahrungsfristen zu ergänzen.</p></section>
+    <section><h2>9. Aktualität</h2><p>Stand: Dezember 2026. Diese Information ist vor Freigabe um die tatsächlichen Kontaktdaten, technischen Integrationen und Aufbewahrungsfristen zu ergänzen.</p></section>
    </>}
    <div className="legal-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button type="button" onClick={openPrivacySettings}>Cookie-Einstellungen</button></div>
   </main>
