@@ -1,0 +1,15 @@
+
+/* Subtle studio credit in the bottom footer of client sites */
+.developer-credit { width:100%; display:flex; align-items:center; justify-content:center; padding:15px 12px 21px; border-top:1px solid rgba(212,165,104,.18); }
+.developer-credit__link { display:inline-flex; align-items:center; justify-content:center; gap:12px; width:max-content; max-width:100%; color:#d7c1a5; text-decoration:none; padding:7px 13px; border:1px solid transparent; border-radius:14px; transition:color .65s,border-color .65s,box-shadow .65s; }
+.developer-credit__link:hover,.developer-credit__link:focus-visible { color:#fff0d6; border-color:rgba(215,166,91,.42); box-shadow:0 0 22px rgba(201,139,65,.14); }
+.developer-credit__logo { display:block; width:48px; height:48px; flex:0 0 48px; border-radius:12px; border:1px solid rgba(226,172,99,.45); object-fit:contain; box-shadow:0 0 14px rgba(209,151,72,.19); }
+.developer-credit__text,.developer-credit__text>span { display:block; text-align:left; }
+.developer-credit__text { line-height:1.5; min-width:0; }
+.developer-credit__label { font:400 11px/1.5 'Montserrat',sans-serif; color:#d4b996; }
+.developer-credit__text strong { display:block; color:#f0c77d; letter-spacing:.035em; font:600 13px/1.45 'Montserrat',sans-serif; }
+.developer-credit__arrow { flex:0 0 auto; color:#d6aa73; transition:transform .65s ease; }
+.developer-credit__link:hover .developer-credit__arrow { transform:translate(2px,-2px); }
+.legal-bottom .developer-credit { margin-top:14px; }
+@media(max-width:480px) { .developer-credit { padding:14px 6px 21px; } .developer-credit__link { gap:9px; padding:7px; } .developer-credit__logo { width:42px; height:42px; flex-basis:42px; } .developer-credit__label { font-size:10px; } .developer-credit__text strong { font-size:12px; } }
+@media(prefers-reduced-motion:reduce) { .developer-credit__link,.developer-credit__arrow { transition:none; } }

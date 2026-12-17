@@ -29,6 +29,7 @@ import {
 import {PrivacyControls, LegalPage, openPrivacySettings} from "./Legal.jsx";
 import { WHATSAPP_PHONE, buildWhatsAppMessage, buildWhatsAppLink, resolveWhatsAppLanguage } from "./whatsapp.js";
 import { STUDIO_ADDRESS, MAPS_LINK, MAPS_PIN_LINK, MAPS_EMBED, MOBILE_MAP_EMBED } from "./location.js";
+import DeveloperCredit from "./DeveloperCredit.jsx";
 import "./styles.css";
 
 const IG = "https://www.instagram.com/deluxe.browstudio/";
@@ -1278,6 +1279,7 @@ function Footer() {
         </div>
         <a href="#home">Zurück nach oben ↑</a>
       </div>
+      <DeveloperCredit />
     </footer>
   );
 }

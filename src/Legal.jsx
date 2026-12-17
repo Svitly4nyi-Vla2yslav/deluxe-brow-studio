@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from "react";
 import {ShieldCheck, Settings2, X, Check, ArrowLeft} from "lucide-react";
+import DeveloperCredit from "./DeveloperCredit.jsx";
 
 const KEY="deluxe-privacy-choice-v1";
 const GA=(import.meta.env.VITE_GA_MEASUREMENT_ID || "").trim();
@@ -182,6 +183,6 @@ export function LegalPage({kind}){
    </>}
    <div className="legal-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button type="button" onClick={openPrivacySettings}>Cookie-Einstellungen</button></div>
   </main>
-  <footer className="legal-bottom"><a href="/">© Deluxe Brow Studio · Zurück zur Startseite</a></footer>
+  <footer className="legal-bottom"><a href="/">© Deluxe Brow Studio · Zurück zur Startseite</a><DeveloperCredit /></footer>
  </div>;
 }
