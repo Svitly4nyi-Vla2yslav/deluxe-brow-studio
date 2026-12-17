@@ -108,7 +108,7 @@ export function openPrivacySettings(){
  document.dispatchEvent(new Event("deluxe:privacy-settings"));
 }
 function Notice(){
- return <div className="legal-pending" role="note"><strong>Hinweis für die Betreiberin:</strong> Diese rechtlichen Informationen müssen vor dem endgültigen öffentlichen Betrieb mit den echten Pflichtangaben und den tatsächlich abgeschlossenen Verträgen vervollständigt und geprüft werden. Fehlende Angaben wurden bewusst nicht erfunden.</div>;
+ return <div className="legal-pending" role="note"><strong>Noch erforderliche Pflichtangabe:</strong> Für das Impressum muss eine tatsächlich erreichbare E-Mail-Adresse ergänzt werden (§ 5 Abs. 1 Nr. 2 DDG). Eine Telefonnummer oder WhatsApp ersetzt die E-Mail-Adresse nicht. Bis dahin ist das Impressum nicht vollständig.</div>;
 }
 export function LegalPage({kind}){
  useEffect(()=>{
@@ -126,29 +126,25 @@ export function LegalPage({kind}){
   <main className="legal-content">
    <p className="legal-eyebrow">RECHTLICHE INFORMATIONEN</p>
    <h1>{imprint?"Impressum":"Datenschutzerklärung"}</h1>
-   <Notice/>
+   {imprint && <Notice/>}
    {imprint ? <>
     <section><h2>Angaben gemäß § 5 DDG</h2>
      <p>Deluxe Brow Studio</p>
-     <p>Inhaberin: <strong>[VOLLSTÄNDIGER VOR- UND NACHNAME DER INHABERIN EINTRAGEN]</strong></p>
-     <p><strong>[LADUNGSFÄHIGE STRASSE, HAUSNUMMER, POSTLEITZAHL, HILDESHEIM EINTRAGEN]</strong></p>
+     <p>Inhaberin: <strong>Anastasia Mokhir</strong></p>
+     <p>Heinrichstraße 26<br/>31137 Hildesheim</p>
      <p>Deutschland</p>
     </section>
     <section><h2>Kontakt</h2>
-     <p>E-Mail: <strong>[GESCHÄFTLICHE E-MAIL-ADRESSE EINTRAGEN]</strong></p>
-     <p>WhatsApp für Terminanfragen: <a href="https://wa.me/491705277935" target="_blank" rel="noopener noreferrer">+49 170 5277935</a></p>
-     <p>Weitere erreichbare Kontaktdaten: <strong>[KONTAKT EINTRAGEN]</strong></p>
+     <p>Telefon und WhatsApp: <a href="tel:+491705277935">+49 170 5277935</a> (<a href="https://wa.me/491705277935" target="_blank" rel="noopener noreferrer">WhatsApp öffnen</a>)</p>
      <p>Instagram: <a href="https://www.instagram.com/deluxe.browstudio/" target="_blank" rel="noopener noreferrer">@deluxe.browstudio</a></p>
     </section>
-    <section><h2>Weitere Angaben, soweit einschlägig</h2>
-     <p>Umsatzsteuer-Identifikationsnummer nach § 27a UStG: <strong>[NUR ANGEBEN, WENN VORHANDEN]</strong></p>
-     <p>Gegebenenfalls Registereintrag, zuständige Aufsichtsbehörde und weitere berufsrechtliche Angaben ergänzen, sofern anwendbar.</p>
+    <section><h2>Inhaltlich verantwortlich</h2>
+     <p>Anastasia Mokhir, Deluxe Brow Studio, Heinrichstraße 26, 31137 Hildesheim, Deutschland.</p>
     </section>
-    <section><h2>Inhaltlich verantwortlich</h2><p>Verantwortlich für dieses Angebot ist die oben genannte Inhaberin. Die vollständigen Angaben müssen ergänzt werden.</p></section>
    </> : <>
     <section><h2>1. Verantwortliche Stelle</h2>
-     <p>Deluxe Brow Studio, Inhaberin <strong>[VOLLSTÄNDIGER NAME]</strong>, <strong>[LADUNGSFÄHIGE ANSCHRIFT]</strong>, Deutschland.</p>
-     <p>Kontakt für Datenschutzanfragen: <strong>[E-MAIL-ADRESSE]</strong>.</p>
+     <p>Deluxe Brow Studio, Inhaberin <strong>Anastasia Mokhir</strong>, Heinrichstraße 26, 31137 Hildesheim, Deutschland.</p>
+     <p>Kontakt für Datenschutzanfragen: Telefon <a href="tel:+491705277935">+49 170 5277935</a> oder postalisch an die oben genannte Anschrift.</p>
      <p>Die Verantwortliche entscheidet über die Zwecke und Mittel der Verarbeitung personenbezogener Daten.</p>
     </section>
     <section><h2>2. Besuch der Website und Hosting</h2>
@@ -158,7 +154,7 @@ export function LegalPage({kind}){
     <section><h2>3. Kontakt- und Terminanfragen</h2>
      <p>Wenn du das Formular verwendest, verarbeiten wir deinen Namen, deine angegebene Kontaktmöglichkeit, die gewünschte Behandlung, Datum und Uhrzeit sowie gegebenenfalls deine Nachricht, um deine Anfrage zu beantworten und einen Termin abzustimmen.</p>
      <p>Das Formular erstellt aus deinen Angaben zunächst ausschließlich in deinem Browser eine WhatsApp-Nachricht. Es sendet die Angaben nicht automatisch an das Studio und speichert keine neuen Anfragen über Netlify Forms. Erst wenn du ausdrücklich „WhatsApp öffnen“ auswählst, wird ein Link mit deinem Nachrichtentext an WhatsApp/Meta übergeben. Du entscheidest dort selbst, ob du die Nachricht absendest. Ein Termin ist erst nach Rückbestätigung des Studios vereinbart.</p>
-     <p>WhatsApp wird von WhatsApp Ireland Limited (Meta) angeboten. Beim Aufruf des Links werden die im Link enthaltenen Angaben an den Drittanbieter übermittelt. Bei Nutzung des Dienstes können je nach Verarbeitung auch internationale Datentransfers stattfinden. Weitere Informationen: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Datenschutzhinweise von WhatsApp</a>. Für die Bearbeitung der Terminanfrage gilt grundsätzlich Art. 6 Abs. 1 lit. b DSGVO. Die konkreten Aufbewahrungsfristen und Empfänger beim Studio müssen vor der endgültigen Freigabe ergänzt werden. <strong>[WHATSAPP-DATENSCHUTZHINWEISE UND LÖSCHROUTINE PRÜFEN]</strong></p>
+     <p>WhatsApp wird von WhatsApp Ireland Limited (Meta) angeboten. Beim Aufruf des Links werden die im Link enthaltenen Angaben an den Drittanbieter übermittelt. Bei Nutzung des Dienstes können je nach Verarbeitung auch internationale Datentransfers stattfinden. Weitere Informationen: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Datenschutzhinweise von WhatsApp</a>. Für die Bearbeitung der Terminanfrage gilt grundsätzlich Art. 6 Abs. 1 lit. b DSGVO. Die tatsächlichen Aufbewahrungsfristen, Empfänger und Löschroutinen für WhatsApp-Anfragen sind anhand der Arbeitsabläufe des Studios zu prüfen und zu konkretisieren.</p>
      <p>Frühere Einsendungen aus der vorherigen Netlify-Forms-Variante können weiterhin in der Netlify-Verwaltung gespeichert sein und müssen separat entsprechend der geltenden Aufbewahrungsregeln überprüft werden.</p>
      <p>Bitte keine sensiblen Gesundheitsangaben über das Freitextfeld senden.</p>
     </section>
@@ -182,7 +178,7 @@ export function LegalPage({kind}){
      <p>Im Rahmen der gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3).</p>
      <p>Es besteht das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren, z. B. beim <a href="https://www.lfd.niedersachsen.de/" target="_blank" rel="noopener noreferrer">Landesbeauftragten für den Datenschutz Niedersachsen</a>.</p>
     </section>
-    <section><h2>9. Aktualität</h2><p>Stand: Dezember 2026. Diese Information ist vor Freigabe um die tatsächlichen Kontaktdaten, technischen Integrationen und Aufbewahrungsfristen zu ergänzen.</p></section>
+    <section><h2>9. Aktualität</h2><p>Stand: Dezember 2026. Die Angaben zum Unternehmen und zur Kontaktaufnahme entsprechen den derzeit mitgeteilten Daten. Die Hinweise zur Datenverarbeitung müssen anhand der tatsächlichen Konfiguration der Website, der eingesetzten Dienstleister und der Aufbewahrungs- und Löschpraxis des Studios regelmäßig überprüft und gegebenenfalls angepasst werden.</p></section>
    </>}
    <div className="legal-links"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button type="button" onClick={openPrivacySettings}>Cookie-Einstellungen</button></div>
   </main>
