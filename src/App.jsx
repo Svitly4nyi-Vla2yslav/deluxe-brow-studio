@@ -27,6 +27,7 @@ import {
   Film,
 } from "lucide-react";
 import {PrivacyControls, LegalPage, openPrivacySettings} from "./Legal.jsx";
+import { WHATSAPP_PHONE, buildWhatsAppMessage, buildWhatsAppLink } from "./whatsapp.js";
 import "./styles.css";
 
 const IG = "https://www.instagram.com/deluxe.browstudio/";
@@ -960,7 +961,7 @@ function Booking({ picked }) {
       () => new Date(getToday().getFullYear(), getToday().getMonth(), 1),
     ),
     [status, setStatus] = useState(""),
-    [sending, setSending] = useState(false);
+    [handoff, setHandoff] = useState("editing");
   useEffect(() => {
     if (picked) setService(picked);
   }, [picked]);
@@ -979,61 +980,37 @@ function Booking({ picked }) {
   const contactValid =
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim()) ||
     contact.replace(/\D/g, "").length >= 7;
-  const submit = async (e) => {
+  const draft = { name, contact, service, date, time, message };
+  const submit = (e) => {
     e.preventDefault();
-    if (!name.trim() || !contactValid || !service || !date || !time) {
-      setStatus(
-        "Bitte alle Pflichtfelder ausfüllen und eine gültige Telefonnummer oder E-Mail eingeben.",
-      );
+    if (!name.trim() || !contactValid || !service || !date || !time || date < formatDate(getToday())) {
+      setStatus("Bitte alle Pflichtfelder ausfüllen und einen gültigen Wunschtermin wählen.");
+      setHandoff("editing");
       return;
     }
-    setSending(true);
     setStatus("");
-    try {
-      const fields = new URLSearchParams({
-        "form-name": "booking",
-        name: name.trim(),
-        contact: contact.trim(),
-        service,
-        date,
-        time,
-        message,
-      });
-      const result = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: fields.toString(),
-      });
-      if (!result.ok) throw new Error("HTTP " + result.status);
-      setName("");
-      setContact("");
-      setService("");
-      setDate("");
-      setTime("");
-      setMessage("");
-      const current = getToday();
-      setMonth(new Date(current.getFullYear(), current.getMonth(), 1));
-      setStatus(
-        "Deine Anfrage wurde gesendet. Wir melden uns bei dir. Der Termin ist noch nicht bestätigt.",
-      );
-    } catch {
-      setStatus(
-        "Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut oder kontaktiere uns über Instagram.",
-      );
-    } finally {
-      setSending(false);
-    }
+    setHandoff("ready");
+  };
+  const resetBooking = () => {
+    setName("");
+    setContact("");
+    setService("");
+    setDate("");
+    setTime("");
+    setMessage("");
+    const today = getToday();
+    setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+    setStatus("");
+    setHandoff("editing");
   };
   return (
     <section id="booking" className="booking-section">
       <h2>Termin buchen</h2>
       <Divider />
       <form
-        name="booking"
         className="booking-form glow-panel"
         onSubmit={submit}
       >
-        <input type="hidden" name="form-name" value="booking" />
         <label>
           <UserRound /> Name *
           <input
@@ -1122,24 +1099,40 @@ function Booking({ picked }) {
             placeholder="Wünsche, Hinweise oder Fragen ..."
           />
         </label>
-        <button
-          disabled={sending}
-          className="gold-button submit-button"
-          type="submit"
-        >
-          <Send size={20} />
-          {sending ? "Wird gesendet ..." : "Anfrage senden"}
+        <button className="gold-button submit-button" type="submit">
+          <Send size={20} /> Anfrage für WhatsApp vorbereiten
         </button>
-        {status && (
-          <p role="status" className="form-status">
-            {status}
-          </p>
+        {status && <p role="alert" className="form-status">{status}</p>}
+        {handoff !== "editing" && (
+          <div className="whatsapp-confirmation glow-panel" role="group" aria-labelledby="whatsapp-heading">
+            <h3 id="whatsapp-heading">Deine Anfrage ist vorbereitet</h3>
+            <p>Prüfe deine Angaben. Beim nächsten Klick öffnet sich WhatsApp mit dieser Nachricht. Sie wird erst gesendet, wenn du in WhatsApp selbst auf „Senden“ tippst.</p>
+            <pre className="whatsapp-preview">{buildWhatsAppMessage(draft)}</pre>
+            <div className="whatsapp-actions">
+              <a
+                className="gold-button"
+                href={buildWhatsAppLink(draft)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setHandoff("opened")}
+              >
+                <Send size={19}/> WhatsApp öffnen <ArrowRight size={19}/>
+              </a>
+              <button type="button" className="outline-button" onClick={() => setHandoff("editing")}>Angaben ändern</button>
+            </div>
+            {handoff === "opened" && (
+              <div className="whatsapp-opened" role="status">
+                <p>WhatsApp geöffnet? Bitte die Nachricht dort selbst absenden. Deine Eingaben bleiben vorsichtshalber erhalten.</p>
+                <button type="button" className="outline-button" onClick={resetBooking}>Nachricht gesendet – Formular leeren</button>
+              </div>
+            )}
+          </div>
         )}
-        <p className="form-datenschutz">Mit dem Absenden verarbeiten wir deine Angaben zur Bearbeitung deiner Terminanfrage gemäß unserer <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>. Bitte keine sensiblen Gesundheitsdaten senden.</p>
+        <p className="form-datenschutz">
+          Deine Angaben werden hier nur zur Vorbereitung der Nachricht verwendet. Erst mit „WhatsApp öffnen“ wechselst du zu WhatsApp; dabei wird der Nachrichtentext an WhatsApp/Meta übermittelt. Bitte keine sensiblen Gesundheitsdaten eingeben. Weitere Informationen in unserer <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.
+        </p>
         <p className="form-footnote">
-          Nach erfolgreichem Senden werden alle Felder und die Terminauswahl
-          zurückgesetzt. Angezeigte Zeiten sind unverbindliche Wunschzeiten,
-          keine Live-Verfügbarkeit.
+          Die gewählten Zeiten sind unverbindliche Wunschzeiten, keine Live-Verfügbarkeit. Ein Termin ist erst nach Bestätigung durch das Studio vereinbart.
         </p>
       </form>
     </section>
@@ -1172,6 +1165,9 @@ function Footer() {
           <h3>Kontakt</h3>
           <a href={IG} target="_blank" rel="noreferrer">
             <Instagram size={19} /> @deluxe.browstudio
+          </a>
+          <a href={`https://wa.me/${WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer">
+            <Send size={19} /> WhatsApp: +49 170 5277935
           </a>
           <span>
             <MapPin size={19} /> Hildesheim, Germany

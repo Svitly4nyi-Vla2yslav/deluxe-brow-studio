@@ -576,3 +576,13 @@ main{background:radial-gradient(ellipse at 50% 10%,#35231a 0%,#21140f 32%,#110b0
  .privacy-button{flex:1 1 130px}
 }
 @media(prefers-reduced-motion:reduce){.privacy-button{transition:none}}
+
+/* WhatsApp handoff: show all prepared details before leaving the website. */
+.whatsapp-confirmation{display:grid;gap:14px;padding:20px;border:1px solid #d6a86a;border-radius:20px;background:#1a110edb}
+.whatsapp-confirmation h3{font:italic 600 clamp(25px,3vw,34px) 'Cormorant Garamond',serif;color:#f5ce92}
+.whatsapp-confirmation p{color:#e9ceb0;font-size:13px;line-height:1.6}
+.whatsapp-preview{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 'Montserrat',sans-serif;color:#f4dfc1;border:1px solid #987144;border-radius:14px;padding:16px;background:#0c0806}
+.whatsapp-actions{display:grid;gap:12px}
+.whatsapp-actions .gold-button,.whatsapp-actions .outline-button,.whatsapp-opened .outline-button{width:100%;margin:0;cursor:pointer}
+.whatsapp-opened{display:grid;gap:10px;padding-top:10px;border-top:1px solid #8e653c70}
+@media(min-width:1000px){.booking-form>.whatsapp-confirmation,.booking-form>.form-datenschutz{grid-column:1/-1}}
