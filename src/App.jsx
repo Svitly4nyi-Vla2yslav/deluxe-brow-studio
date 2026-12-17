@@ -954,8 +954,15 @@ function Calendar({ date, setDate, month, setMonth }) {
 const STUDIO_ADDRESS = "Heinrichstraße 26, 31137 Hildesheim";
 const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(STUDIO_ADDRESS + ", Deutschland");
 const MAPS_EMBED = "https://www.google.com/maps?q=" + encodeURIComponent(STUDIO_ADDRESS + ", Deutschland") + "&z=16&output=embed";
+// The legacy Google iframe paints its tiles at half size in mobile Chrome.
+// Use OpenStreetMap's official responsive embed on narrow viewports instead.
+// Coordinates are from Google Maps for Heinrichstraße 26, Hildesheim.
+const MOBILE_MAP_EMBED = "https://www.openstreetmap.org/export/embed.html?" +
+  "bbox=9.953804%2C52.161000%2C9.960404%2C52.164200" +
+  "&layer=mapnik&marker=52.162600%2C9.957104";
 function LocationMap() {
   const [loaded, setLoaded] = useState(false);
+  const [useMobileMap, setUseMobileMap] = useState(false);
   return (
     <aside className="studio-location glow-panel" aria-label="Standort und Anfahrt">
       <div className="location-head">
@@ -969,9 +976,9 @@ function LocationMap() {
       <div className="location-map" aria-label="Kartenbereich Deluxe Brow Studio">
         {loaded ? (
           <iframe
-            title="Google Maps – Deluxe Brow Studio, Heinrichstraße 26, Hildesheim"
-            src={MAPS_EMBED}
-            width="100%" height="600"
+            title={(useMobileMap ? "OpenStreetMap" : "Google Maps") + " – Deluxe Brow Studio, Heinrichstraße 26, Hildesheim"}
+            src={useMobileMap ? MOBILE_MAP_EMBED : MAPS_EMBED}
+            width="600" height="600"
             loading="eager" allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />
@@ -980,14 +987,31 @@ function LocationMap() {
             <span className="location-map-pin" aria-hidden="true"><MapPin size={34}/></span>
             <strong>Deluxe Brow Studio</strong>
             <span>Heinrichstraße 26 · Hildesheim</span>
-            <p>Die Karte von Google Maps wird erst nach deinem Klick geladen. Dabei wird eine Verbindung zu Google hergestellt.</p>
-            <button type="button" className="location-load-button" onClick={() => setLoaded(true)}>
+            <p>Die Karte wird erst nach deinem Klick geladen. Dabei wird eine Verbindung zu OpenStreetMap (mobil) oder Google Maps (Desktop) hergestellt.</p>
+            <button
+              type="button"
+              className="location-load-button"
+              onClick={() => {
+                setUseMobileMap(window.matchMedia("(max-width: 1049px)").matches);
+                setLoaded(true);
+              }}
+            >
               <MapPin size={16}/> Karte laden
             </button>
             <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzhinweise</a>
           </div>
         )}
       </div>
+      {loaded && useMobileMap && (
+        <a
+          className="location-map-attribution"
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          © OpenStreetMap-Mitwirkende
+        </a>
+      )}
       <p className="location-visit-note">Wir freuen uns auf deinen Besuch. Termine bitte vorab anfragen.</p>
     </aside>
   );
