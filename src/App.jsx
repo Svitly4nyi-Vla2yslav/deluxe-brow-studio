@@ -27,7 +27,7 @@ import {
   Film,
 } from "lucide-react";
 import {PrivacyControls, LegalPage, openPrivacySettings} from "./Legal.jsx";
-import { WHATSAPP_PHONE, buildWhatsAppMessage, buildWhatsAppLink } from "./whatsapp.js";
+import { WHATSAPP_PHONE, buildWhatsAppMessage, buildWhatsAppLink, resolveWhatsAppLanguage } from "./whatsapp.js";
 import "./styles.css";
 
 const IG = "https://www.instagram.com/deluxe.browstudio/";
@@ -957,6 +957,7 @@ function Booking({ picked }) {
     [date, setDate] = useState(""),
     [time, setTime] = useState(""),
     [message, setMessage] = useState(""),
+    [language, setLanguage] = useState("auto"),
     [month, setMonth] = useState(
       () => new Date(getToday().getFullYear(), getToday().getMonth(), 1),
     ),
@@ -980,7 +981,7 @@ function Booking({ picked }) {
   const contactValid =
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim()) ||
     contact.replace(/\D/g, "").length >= 7;
-  const draft = { name, contact, service, date, time, message };
+  const draft = { name, contact, service, date, time, message, language };
   const submit = (e) => {
     e.preventDefault();
     if (!name.trim() || !contactValid || !service || !date || !time || date < formatDate(getToday())) {
@@ -998,6 +999,7 @@ function Booking({ picked }) {
     setDate("");
     setTime("");
     setMessage("");
+    setLanguage("auto");
     const today = getToday();
     setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
     setStatus("");
@@ -1098,6 +1100,27 @@ function Booking({ picked }) {
             rows={3}
             placeholder="Wünsche, Hinweise oder Fragen ..."
           />
+        </label>
+        <label className="booking-language">
+          <span>Sprache der WhatsApp-Anfrage</span>
+          <select
+            name="language"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+          >
+            <option value="auto">Automatisch erkennen</option>
+            <option value="de">Deutsch</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+          </select>
+          <small>
+            Erkannte Sprache: {{
+              de: "Deutsch",
+              uk: "Українська",
+              ru: "Русский",
+            }[resolveWhatsAppLanguage(language, message)]}.
+            Bei kurzen Nachrichten kannst du die Sprache selbst auswählen.
+          </small>
         </label>
         <button className="gold-button submit-button" type="submit">
           <Send size={20} /> Anfrage für WhatsApp vorbereiten

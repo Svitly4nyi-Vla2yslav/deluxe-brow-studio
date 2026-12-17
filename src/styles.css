@@ -586,3 +586,8 @@ main{background:radial-gradient(ellipse at 50% 10%,#35231a 0%,#21140f 32%,#110b0
 .whatsapp-actions .gold-button,.whatsapp-actions .outline-button,.whatsapp-opened .outline-button{width:100%;margin:0;cursor:pointer}
 .whatsapp-opened{display:grid;gap:10px;padding-top:10px;border-top:1px solid #8e653c70}
 @media(min-width:1000px){.booking-form>.whatsapp-confirmation,.booking-form>.form-datenschutz{grid-column:1/-1}}
+
+/* Manual language selection for WhatsApp template. Existing input styling applies. */
+.booking-language small{color:#d6b995;line-height:1.55;font:12px/1.6 'Montserrat',sans-serif}
+.booking-language>span{display:block;color:#f5dcba}
+@media(min-width:1000px){.booking-form>.booking-language{grid-column:1/-1}}
