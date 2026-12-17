@@ -649,3 +649,54 @@ main{background:radial-gradient(ellipse at 50% 10%,#35231a 0%,#21140f 32%,#110b0
 @media(max-width:1049px){.booking-layout{max-width:740px}.booking-layout .booking-form{display:flex;flex-direction:column}.booking-layout .studio-location{min-height:470px}}
 @media(max-width:700px){.booking-section{padding:65px 14px}.booking-layout{gap:20px}.booking-layout .booking-form{padding:17px}.booking-layout .studio-location{min-height:0;padding:17px}.location-map,.location-map-placeholder,.location-map iframe{min-height:300px}.booking-layout .booking-chooser{grid-template-columns:minmax(0,1fr)}.booking-layout .time-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.location-directions,.location-load-button{transition:none}}
+
+
+/* Mobile Google Maps fix: percentages on an auto-height flex child can
+   resolve to the iframe's intrinsic ~150px height. Give the map a definite
+   containing block and absolutely fill it instead. */
+.booking-layout .location-map {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: clamp(380px, 52vw, 600px);
+  min-height: 0;
+  flex: 0 0 auto;
+  isolation: isolate;
+}
+.booking-layout .location-map > iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  border: 0;
+  border-radius: inherit;
+}
+.booking-layout .location-map-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+@media (max-width: 1049px) {
+  .booking-layout .location-map {
+    height: clamp(460px, 70svh, 690px);
+    min-height: 0;
+  }
+}
+@media (max-width: 700px) {
+  .booking-layout .studio-location {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .booking-layout .location-map {
+    height: clamp(470px, 70svh, 690px);
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+  }
+}

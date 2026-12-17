@@ -970,7 +970,9 @@ function LocationMap() {
         {loaded ? (
           <iframe
             title="Google Maps – Deluxe Brow Studio, Heinrichstraße 26, Hildesheim"
-            src={MAPS_EMBED} loading="lazy" allowFullScreen
+            src={MAPS_EMBED}
+            width="100%" height="600"
+            loading="eager" allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />
         ) : (
