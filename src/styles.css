@@ -700,3 +700,51 @@ main{background:radial-gradient(ellipse at 50% 10%,#35231a 0%,#21140f 32%,#110b0
     margin: 0;
   }
 }
+
+
+/* Actual salon storefront as a consent-free local preview for the map. */
+.booking-layout .location-map-photo {
+  isolation:isolate;
+  position:relative;
+  background:#120d09;
+  padding:clamp(12px,3vw,24px);
+}
+.booking-layout .location-map-photo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(8,5,4,.08) 8%,rgba(9,6,5,.34) 35%,rgba(8,5,4,.85) 100%);
+  transform:none;
+  opacity:1;
+  pointer-events:none;
+}
+.booking-layout .location-storefront{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 48%;
+  z-index:-2;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.booking-layout .location-map-photo > strong,
+.booking-layout .location-map-photo > span:not(.location-map-pin),
+.booking-layout .location-map-photo > p,
+.booking-layout .location-map-photo > a{
+  color:#fff1d8;
+  text-shadow:0 2px 12px rgba(0,0,0,.92);
+}
+.booking-layout .location-map-photo > p{
+  background:rgba(13,9,7,.6);
+  border-radius:12px;
+  padding:9px 10px;
+}
+.booking-layout .location-map-photo > .location-load-button {
+  box-shadow:0 2px 18px rgba(0,0,0,.45);
+}
+@media(min-width:1050px){
+  .booking-layout .location-storefront{object-position:center 42%;}
+}

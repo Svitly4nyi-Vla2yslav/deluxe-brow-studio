@@ -979,8 +979,9 @@ function LocationMap() {
             referrerPolicy="no-referrer-when-downgrade"
           />
         ) : (
-          <div className="location-map-placeholder">
-            <span className="location-map-pin" aria-hidden="true"><MapPin size={34}/></span>
+          <div className="location-map-placeholder location-map-photo">
+            <img className="location-storefront" src="/images/deluxe-storefront.jpg" alt="Schaufenster und Eingang des Deluxe Brow Studio an der Heinrichstraße in Hildesheim" loading="lazy" decoding="async" />
+            <span className="location-map-pin" aria-hidden="true"><MapPin size={30}/></span>
             <strong>Deluxe Brow Studio</strong>
             <span>Heinrichstraße 26 · Eingang an der Straße</span>
             <p>Die Karte wird erst nach deinem Klick geladen. Dabei wird eine Verbindung zu OpenStreetMap (mobil) oder Google Maps (Desktop) hergestellt.</p>
