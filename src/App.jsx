@@ -339,6 +339,21 @@ function Lightbox({ item, onClose }) {
 }
 function Marquee({ items, kind = "services", onImageClick }) {
   const [holding, setHolding] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const marqueeRef = useRef(null);
+  useEffect(() => {
+    const node = marqueeRef.current;
+    if (!node) return;
+    let intersecting = false;
+    const sync = () => setOnScreen(intersecting && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      intersecting = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); };
+  }, []);
   useEffect(() => {
     const release = () => setHolding(false);
     window.addEventListener("pointerup", release);
@@ -353,8 +368,9 @@ function Marquee({ items, kind = "services", onImageClick }) {
   return (
     <div
       className={
-        "marquee-viewport marquee-" + kind + (holding ? " is-paused" : "")
+        "marquee-viewport marquee-" + kind + (holding || !onScreen ? " is-paused" : "")
       }
+      ref={marqueeRef}
       aria-label={
         kind === "instagram"
           ? "Instagram Fotogalerie"
@@ -363,7 +379,7 @@ function Marquee({ items, kind = "services", onImageClick }) {
       onPointerDown={() => setHolding(true)}
       onPointerCancel={() => setHolding(false)}
     >
-      <div className="marquee-track">
+      <div className="marquee-track" style={{willChange: onScreen ? "transform" : "auto"}}>
         {[0, 1].map((repeat) => (
           <div
             className="marquee-group"
@@ -381,7 +397,8 @@ function Marquee({ items, kind = "services", onImageClick }) {
               >
                 <img
                   loading="lazy"
-                  src={item.src}
+                  src={item.preview || item.src}
+                  decoding="async"
                   alt={repeat === 1 ? "" : item.label}
                 />
                 <span>{item.label}</span>
@@ -401,11 +418,13 @@ function Services({ openImage }) {
     ),
     {
       src: "/images/studio-client-3089.jpg",
+      preview: "/images/studio-client-3089-preview.webp",
       label: "Brow Styling · Originalfoto",
       generated: false,
     },
     {
       src: "/images/studio-client-3389.jpg",
+      preview: "/images/studio-client-3389-preview.webp",
       label: "Brow Styling · Originalfoto",
       generated: false,
     },
@@ -473,36 +492,14 @@ const ORIGINAL_REELS = [
     label: "Deluxe Beauty",
   },
 ];
-function OriginalReelCard({item,duplicate=false,viewportRef}) {
-  const cardRef=useRef(null);
+function OriginalReelCard({item,duplicate=false,cardId,active}) {
   const videoRef=useRef(null);
-  const [visible,setVisible]=useState(false);
   const [soundOn,setSoundOn]=useState(false);
   const [mediaError,setMediaError]=useState(false);
   const id=item.src.match(/deluxe-(\d\d)/)?.[1];
   const isMobile=typeof window!=='undefined' && window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   const videoSrc='/videos/deluxe-'+id+(isMobile?'-mobile':'')+'.mp4';
-
-  useEffect(()=>{
-    const card=cardRef.current;
-    const root=viewportRef.current;
-    if(!card||!root)return;
-    let live=false;
-    const observer=new IntersectionObserver(([entry])=>{
-      // Use the clipped carousel as the root. A partial glimpse must not
-      // start another decoder on low-memory Android devices.
-      const onScreen=!document.hidden && entry.isIntersecting &&
-        entry.intersectionRatio>=0.22;
-      if(onScreen!==live){live=onScreen;setVisible(onScreen);}
-    },{root,threshold:[0,0.05,0.22,0.5,0.8]});
-    observer.observe(card);
-    const pageVisibility=()=>{
-      if(document.hidden){live=false;setVisible(false);}
-      else observer.unobserve(card),observer.observe(card);
-    };
-    document.addEventListener('visibilitychange',pageVisibility);
-    return()=>{observer.disconnect();document.removeEventListener('visibilitychange',pageVisibility)};
-  },[viewportRef]);
+  const visible=active;
 
   // Mount <video> only while visible. Off-screen cards are lightweight still
   // images, with no network requests, no media buffer and no active decoder.
@@ -510,6 +507,7 @@ function OriginalReelCard({item,duplicate=false,viewportRef}) {
     if(!visible){setSoundOn(false);setMediaError(false);return;}
     const video=videoRef.current;
     if(!video)return;
+    if(!video.getAttribute('src'))video.setAttribute('src',videoSrc);
     video.defaultMuted=true;
     video.muted=true;
     const playMuted=()=>{
@@ -524,8 +522,10 @@ function OriginalReelCard({item,duplicate=false,viewportRef}) {
       video.removeEventListener('loadeddata',playMuted);
       video.removeEventListener('canplay',playMuted);
       video.pause();
+      video.removeAttribute('src');
+      video.load(); // release decoder and media buffers on unmount
     };
-  },[visible]);
+  },[visible,videoSrc]);
 
   const toggleSound=()=>{
     setSoundOn(previous=>{
@@ -542,7 +542,7 @@ function OriginalReelCard({item,duplicate=false,viewportRef}) {
     });
   };
 
-  return <article ref={cardRef} className="reel-card original-reel-card">
+  return <article data-reel-id={cardId} className="reel-card original-reel-card">
     <div className="reel-frame">
       {visible ? <video
         ref={videoRef} key={videoSrc} className="reel-video"
@@ -552,13 +552,13 @@ function OriginalReelCard({item,duplicate=false,viewportRef}) {
         aria-label={'Deluxe Brow Studio – '+item.title}
         onError={()=>setMediaError(true)}
         onLoadedData={()=>setMediaError(false)}
-      /> : <img className="reel-poster" loading="lazy" src={item.poster}
+      /> : <img className="reel-poster" loading="lazy" decoding="async" src={item.poster}
         alt={'Vorschaubild: '+item.title}/>}
       {mediaError && <div className="reel-video-error" role="status">
         Video derzeit nicht verfügbar
       </div>}
       <button type="button" className="reel-sound"
-        onClick={toggleSound} tabIndex={duplicate?-1:0}
+        onClick={toggleSound} disabled={!visible} tabIndex={duplicate||!visible?-1:0}
         aria-label={soundOn?'Ton ausschalten: '+item.title:'Ton einschalten: '+item.title}
         aria-pressed={soundOn}>
         {soundOn?<Volume2 size={19}/>:<VolumeX size={19}/>}
@@ -576,6 +576,36 @@ function StudioReels() {
   const drag=useRef({active:false,initialX:0,previousX:0,distance:0,wasDragged:false});
   const pauseUntil=useRef(0);
   const [dragging,setDragging]=useState(false);
+  const [activeReels,setActiveReels]=useState([]);
+
+  useEffect(()=>{
+    const viewport=viewportRef.current;
+    if(!viewport)return;
+    const mobile=window.matchMedia("(max-width: 900px), (pointer: coarse)");
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const ratios=new Map();
+    let selected=[];
+    const sync=()=>{
+      const limit=mobile.matches?1:2;
+      const next=document.hidden||reduced.matches?[]:[...ratios]
+        .filter(([,ratio])=>ratio>=0.45)
+        .sort((a,b)=>b[1]-a[1] || Number(selected.includes(b[0]))-Number(selected.includes(a[0])))
+        .slice(0,limit).map(([id])=>id);
+      if(next.length===selected.length&&next.every(id=>selected.includes(id)))return;
+      selected=next;
+      setActiveReels(next);
+    };
+    // The implicit viewport root accounts for both page scrolling and carousel clipping.
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries)ratios.set(entry.target.dataset.reelId,entry.isIntersecting?entry.intersectionRatio:0);
+      sync();
+    },{threshold:[0,0.25,0.45,0.6,0.8,1]});
+    viewport.querySelectorAll("[data-reel-id]").forEach(card=>observer.observe(card));
+    document.addEventListener("visibilitychange",sync);
+    mobile.addEventListener("change",sync);
+    reduced.addEventListener("change",sync);
+    return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",sync);mobile.removeEventListener("change",sync);reduced.removeEventListener("change",sync);};
+  },[]);
 
   useEffect(()=>{
     const viewport=viewportRef.current;
@@ -608,6 +638,7 @@ function StudioReels() {
     const viewObserver=new IntersectionObserver(([entry])=>{
       sectionVisible=entry.isIntersecting;
       if(entry.isIntersecting) getWidth();
+      syncMotion();
     },{threshold:0});
     viewObserver.observe(section);
 
@@ -622,10 +653,16 @@ function StudioReels() {
         viewport.scrollLeft-=delta*speed/1000; // left-to-right content motion
         keepLooped();
       }
-      frame=requestAnimationFrame(tick);
+      frame=sectionVisible && !document.hidden && !prefersReducedMotion.matches ? requestAnimationFrame(tick) : 0;
+    };
+    const syncMotion=()=>{
+      if(sectionVisible&&!document.hidden&&!prefersReducedMotion.matches){
+        if(!frame){previous=0;frame=requestAnimationFrame(tick);}
+      }else if(frame){cancelAnimationFrame(frame);frame=0;previous=0;}
     };
     getWidth();
-    frame=requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange",syncMotion);
+    prefersReducedMotion.addEventListener("change",syncMotion);
 
     // Manual scrolling by mouse wheel/trackpad also wraps seamlessly.
     const onScroll=()=>keepLooped();
@@ -635,6 +672,8 @@ function StudioReels() {
     return()=>{
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();viewObserver.disconnect();
+      document.removeEventListener("visibilitychange",syncMotion);
+      prefersReducedMotion.removeEventListener("change",syncMotion);
       viewport.removeEventListener('scroll',onScroll);
       window.removeEventListener('blur',onWindowBlur);
     };
@@ -681,7 +720,7 @@ function StudioReels() {
         {[0,1].map(copy=><div className="reels-set" ref={copy===0?firstSetRef:undefined}
           key={copy} aria-hidden={copy===1?'true':undefined}>
           {ORIGINAL_REELS.map((item,i)=>
-            <OriginalReelCard item={item} viewportRef={viewportRef} duplicate={copy===1} key={i}/>)}
+            <OriginalReelCard item={item} cardId={`${copy}-${i}`} active={activeReels.includes(`${copy}-${i}`)} duplicate={copy===1} key={i}/>)}
         </div>)}
       </div>
     </div>
