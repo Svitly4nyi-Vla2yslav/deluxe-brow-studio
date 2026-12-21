@@ -50,3 +50,10 @@ await writeFile(join(dir,'site.webmanifest'),JSON.stringify({
 await writeFile(join(dir,'robots.txt'),'User-agent: *\nAllow: /\n'+(origin?'Sitemap: '+origin+'/sitemap.xml\n':''));
 if (origin) await writeFile(join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+origin+'/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n');
 console.log('Deluxe brand icons and share image created',origin||'without canonical URL');
+
+// Small carousel previews; the unmodified originals remain available in the lightbox.
+for (const name of ['studio-client-3089', 'studio-client-3389']) {
+  await sharp(join(dir, 'images', name + '.jpg'))
+    .rotate().resize({ width: 640, withoutEnlargement: true })
+    .webp({ quality: 82 }).toFile(join(dir, 'images', name + '-preview.webp'));
+}
