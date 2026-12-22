@@ -1054,7 +1054,7 @@ function LocationMap() {
   );
 }
 
-function Booking({ picked }) {
+function Booking({ picked, onReset }) {
   const [name, setName] = useState(""),
     [contact, setContact] = useState(""),
     [service, setService] = useState(""),
@@ -1108,6 +1108,7 @@ function Booking({ picked }) {
     setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
     setStatus("");
     setHandoff("editing");
+    onReset();
   };
   return (
     <section id="booking" className="booking-section">
@@ -1116,6 +1117,7 @@ function Booking({ picked }) {
       <div className="booking-layout">
       <form
         className="booking-form glow-panel"
+        autoComplete="off"
         onSubmit={submit}
       >
         <label>
@@ -1123,7 +1125,7 @@ function Booking({ picked }) {
           <input
             name="name"
             placeholder="Ihr vollständiger Name"
-            autoComplete="name"
+            autoComplete="off"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -1242,22 +1244,19 @@ function Booking({ picked }) {
                 href={buildWhatsAppLink(draft)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setHandoff("opened")}
+                onClick={() => {
+                  // Let the native link open the complete WhatsApp message before unmounting it.
+                  window.setTimeout(resetBooking, 0);
+                }}
               >
                 <Send size={19}/> WhatsApp öffnen <ArrowRight size={19}/>
               </a>
               <button type="button" className="outline-button" onClick={() => setHandoff("editing")}>Angaben ändern</button>
             </div>
-            {handoff === "opened" && (
-              <div className="whatsapp-opened" role="status">
-                <p>WhatsApp geöffnet? Bitte die Nachricht dort selbst absenden. Deine Eingaben bleiben vorsichtshalber erhalten.</p>
-                <button type="button" className="outline-button" onClick={resetBooking}>Nachricht gesendet – Formular leeren</button>
-              </div>
-            )}
           </div>
         )}
         <p className="form-datenschutz">
-          Deine Angaben werden hier nur zur Vorbereitung der Nachricht verwendet. Erst mit „WhatsApp öffnen“ wechselst du zu WhatsApp; dabei wird der Nachrichtentext an WhatsApp/Meta übermittelt. Bitte keine sensiblen Gesundheitsdaten eingeben. Weitere Informationen in unserer <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.
+          Deine Angaben werden hier nur zur Vorbereitung der Nachricht verwendet. Erst mit „WhatsApp öffnen“ wechselst du zu WhatsApp; dabei wird der Nachrichtentext an WhatsApp/Meta übermittelt. Das Formular wird beim Öffnen von WhatsApp automatisch geleert. Bitte keine sensiblen Gesundheitsdaten eingeben. Weitere Informationen in unserer <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.
         </p>
         <p className="form-footnote">
           Die gewählten Zeiten sind unverbindliche Wunschzeiten, keine Live-Verfügbarkeit. Ein Termin ist erst nach Bestätigung durch das Studio vereinbart.
@@ -1343,7 +1342,7 @@ export default function App() {
         ))}
         <Prices onBook={setSelectedService} />
         <Vouchers />
-        <Booking picked={selectedService} />
+        <Booking picked={selectedService} onReset={() => setSelectedService("")} />
         <Footer />
       </main>
       <PrivacyControls/>
